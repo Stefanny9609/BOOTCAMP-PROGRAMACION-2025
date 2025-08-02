@@ -1,0 +1,96 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1>📦 INVENTARIO</h1>
+        <br>
+         <table>
+            <thead>
+                <th>CODIGO</th>
+                <th>NOMBRE ELEMENTO</th>
+                <th>PRECIO DE COMPRA</th>
+                <th>CANTIDAD EXISTENTE</th>
+                <th>PRECIO DE VENTA</th>
+            </thead>
+            <tbody id = "base_datos_inventario">
+            </tbody>
+        </table>
+        <br>
+        <script>
+            async function cargarDatosInventario() {
+                try{
+                    const respuesta = await fetch('http://127.0.0.1:5000/inventario');
+                    const datos = await respuesta.json();
+                    const cuerpoTabla = document.getElementById("base_datos_inventario");
+                    cuerpoTabla.innerHTML = " ";
+                    datos.forEach((item) => {
+                        const fila = document.createElement('tr');
+                        fila.innerHTML = `
+                            <td>${item.codigo}</td>
+                            <td>${item.Nombre_elemento}</td>
+                            <td>${item.precio_unitario}</td>
+                            <td>${item.cantidad_exis}</td>
+                            <td>${item.precio_unitario*1.2}</td>
+                        `;
+                        cuerpoTabla.appendChild(fila);
+                    });
+                }catch(error){
+                    console.log("El error fue: "+error)
+                }
+            }
+
+            document.getElementById('formularioInventario').addEventListener('submit',
+                async function (event) {
+                    event.preventDefault();
+                    const persona = { inventario:{
+                            codigo: document.getElementById('codigo').value,
+                            Nombre_elemento: document.getElementById('Nombre_elemento').value,
+                            precio_unitario: document.getElementById('precio_unitario').value,
+                            cantidad_exis: document.getElementById('precio_unitario').value
+                    }
+                    }
+                     
+                    try{
+                        const response = await fetch('http://127.0.0.1:5000/añadirInventario',{
+                            method: 'POST',
+                            headers: {'Content-Type':'application/json'},
+                            body: JSON.stringify(inventario) 
+                        });
+                        if (response.ok){
+                            console.log("Se agrego correctamente.");
+                        }else{
+                            alert('Error al enviar datos');
+                        }
+                    }catch(error) {
+                        console.error('Error al enviar datos: ',error);
+                    }
+                });
+
+            
+            document.addEventListener('DOMContentLoaded',cargarDatosInventario);
+        </script>
+        
+        <form id = "formularioInventario">
+            <label> Código </label>
+            <input type = "number" id="codigo" required>
+
+            <label> Elemento </label>
+            <input type = "text" id="Nombre_elemento" required>
+
+            <label> Precio de compra </label>
+            <input type = "number" id="precio_unitario" required>
+
+            <label> Cantidad en Stock </label>
+            <input type = "number" id="cantidad_exis" required>
+
+            <button type = "submit">Agregar Elemento</button> 
+
+        </form>
+        <a href="/inicio">
+             <button>🏠 PAGINA DE INICIO</button>
+        </a>
+
+        
+    </body>
+</html>

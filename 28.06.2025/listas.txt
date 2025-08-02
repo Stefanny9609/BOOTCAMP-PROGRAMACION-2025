@@ -1,0 +1,6 @@
+import panda as pd
+
+#Vamos a crear una variable que almacene los numeros del 1-5
+
+numeros=[1,2,3,4,5]
+print(numeros)

@@ -1,0 +1,59 @@
+create database sistemaEstudiantil;
+
+create table estudiantes(identificacion int primary key, nombre varchar(50),codigo varchar(50),correo varchar(50), edad int);
+
+show tables;
+
+desc estudiantes;
+
+insert into estudiantes(identificacion,nombre, codigo,correo, edad)values(10,"Jorge","1994abc","jorgeabril6@outlook.es",31);
+select *from estudiantes;
+
+select identificacion,nombre from estudiantes;
+
+insert into estudiantes(identificacion,nombre, codigo,correo, edad)
+values(11,"Ana","12345","ana@outlook.es",28);
+
+insert into estudiantes(identificacion,nombre, codigo,correo, edad)
+values(12,"Luis","1234def","luis@outlook.es",35);
+
+insert into estudiantes(identificacion,nombre, codigo,correo, edad)
+values(13,"Diana","1956hij","diana@outlook.es",26);
+
+select *from estudiantes;#Mostrar todos los campos de la tabla
+
+select *from estudiantes order by nombre desc; # mostrar tabla en orden por el nombre de manera descendente
+
+select identificacion,nombre,edad from estudiantes order by edad; # mostrar campos seleccionados ordenados segun edad
+
+select max(edad) from estudiantes; # Mostrar valor maxima
+select * from estudiantes where edad=(select max(edad) from estudiantes);#Mostrar todos los campos segun la consulta de edad maxima
+
+################################################ segunda tabla############
+
+create table curso(codigoCurso int primary key, nombreCurso varchar(50));
+show tables;
+
+insert into curso(codigoCurso, nombreCurso) values (1,"Programacion"),(2,"Analisis"),(3,"IA");
+
+select *from curso;
+
+
+alter table estudiantes add column cursoEstudiante int;# modificar tabla para añadir campo que comparte con otra tabla
+alter table estudiantes add foreign key (cursoEstudiante) references curso(codigoCurso); # modificar tabla para añadir llave que representa a la llave primaria de la tabla a unir
+desc estudiantes;
+
+
+update estudiantes set cursoEstudiante = 1 where identificacion=10; #actualizar tabla para agregar estudiante al curso
+update estudiantes set cursoEstudiante = 2 where identificacion=11;
+update estudiantes set cursoEstudiante = 2 where identificacion=12;
+update estudiantes set cursoEstudiante = 3 where identificacion=13;
+
+select * from estudiantes;
+
+select curso.nombreCurso, estudiantes.nombre from curso inner join estudiantes on estudiantes.cursoEstudiante  = curso.codigoCurso;
+
+
+
+
+

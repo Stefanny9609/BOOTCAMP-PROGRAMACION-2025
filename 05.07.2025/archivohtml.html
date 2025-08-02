@@ -1,0 +1,46 @@
+<html>
+    <head>
+    <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+        <h1>Funciona</h1>
+        <br>
+        <table>
+            <thead>
+                <th>Nùmero</th>
+                <th>Edad</th>
+                <th>Nombre</th>
+                <th>Profesiòn</th>
+            </thead>
+            <tbody id="cuerpo_tabla">
+            </tbody>
+        </table>
+        <script>
+            async function cargarPersonas() {
+                try{
+                    const respuesta=await fetch ('http://127.0.0.1:5000/listarPersonas');
+                    const datos = await respuesta.json();
+                    const cuerpoTabla = document.getElementById("cuerpo_tabla");
+                    cuerpoTabla.innerHTML="";
+                    let indice = 1;
+                    datos.forEach((item) => {
+                        const fila = document.createElement('tr');
+                        fila.innerHTML = `
+                            <td>${indice}</td>
+                            <td>${item.Edad}</td>
+                            <td>${item.Nombre}</td>
+                            <td>${item.Profesion}</td>
+                        `;
+                        indice++; 
+                        cuerpoTabla.appendChild(fila);
+                    });
+                }catch(error){
+                    console.log("El error fue: "+error)
+                }                
+            }
+
+            document.addEventListener('DOMContentLoaded', cargarPersonas);
+
+        </script>
+    </body>
+</html>
